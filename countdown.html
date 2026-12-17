@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Bryn is Back!!!!! 🎊</title>
+<style>
+  :root {
+    --bg-1: #0f0c29;
+    --bg-2: #302b63;
+    --bg-3: #24243e;
+    --accent: #7f5af0;
+    --accent-2: #2cb67d;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text: #fffffe;
+    --text-dim: #94a1b2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), #1a1a2e);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  main {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .target {
+    color: var(--text-dim);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    margin-bottom: 6px;
+  }
+
+  .target-local {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  .tagline {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    margin: 14px 0 32px;
+    color: var(--text);
+    opacity: 0.92;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 28px 12px 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+  }
+
+  .card:hover { transform: translateY(-4px); }
+
+  .value {
+    display: block;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .label {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .status {
+    margin-top: 32px;
+    font-size: 1rem;
+    color: var(--text-dim);
+    min-height: 1.5em;
+  }
+
+  .status.done {
+    color: var(--accent-2);
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+
+  .pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    margin-right: 8px;
+    animation: pulse 1.6s ease-in-out infinite;
+    vertical-align: middle;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.8); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">🎉 The Legend Returns 🎉</p>
+  <h1 id="headline">Bryn is Back!!!!! 🥳🎊🎈</h1>
+  <p class="target" id="targetLine">December 27, 2026 · 10:11 PM PST (UTC−8)</p>
+  <p class="target-local" id="localLine"></p>
+  <p class="tagline">🍿 Grab the snacks — this is gonna be epic 🪩</p>
+
+  <div class="grid" role="timer" aria-live="polite">
+    <div class="card"><span class="value" id="days">--</span><span class="label">Days</span></div>
+    <div class="card"><span class="value" id="hours">--</span><span class="label">Hours</span></div>
+    <div class="card"><span class="value" id="minutes">--</span><span class="label">Minutes</span></div>
+    <div class="card"><span class="value" id="seconds">--</span><span class="label">Seconds</span></div>
+  </div>
+
+  <p class="status" id="status"><span class="pulse"></span>Live — ticking down to the comeback 🎶</p>
+</main>
+
+<script>
+  (function () {
+    "use strict";
+
+    // December 27, 2026 is always PST (UTC-8) in the America/Los_Angeles zone,
+    // so the fixed -08:00 offset below is exact and needs no timezone lookup.
+    var TARGET = new Date("2026-12-27T22:11:00-08:00").getTime();
+
+    var el = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      status: document.getElementById("status"),
+      localLine: document.getElementById("localLine")
+    };
+
+    // Show the equivalent moment in the viewer's own timezone, for convenience.
+    el.localLine.textContent =
+      "In your time zone: " + new Date(TARGET).toLocaleString();
+
+    function pad(n, width) {
+      return String(n).padStart(width, "0");
+    }
+
+    function render() {
+      var diff = TARGET - Date.now();
+
+      if (diff <= 0) {
+        el.days.textContent = "00";
+        el.hours.textContent = "00";
+        el.minutes.textContent = "00";
+        el.seconds.textContent = "00";
+        el.status.textContent = "🎉 Bryn is BACK!!!!! 🎊🥳";
+        el.status.classList.add("done");
+        return false;
+      }
+
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      var minutes = Math.floor((diff % 3600000) / 60000);
+      var seconds = Math.floor((diff % 60000) / 1000);
+
+      el.days.textContent = pad(days, 2);
+      el.hours.textContent = pad(hours, 2);
+      el.minutes.textContent = pad(minutes, 2);
+      el.seconds.textContent = pad(seconds, 2);
+      return true;
+    }
+
+    function tick() {
+      var keepGoing = render();
+      if (keepGoing) {
+        // Align to the next wall-clock second boundary to avoid drift.
+        setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+      }
+    }
+
+    render();
+    tick();
+  })();
+</script>
+</body>
+</html>
