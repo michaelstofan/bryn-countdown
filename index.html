@@ -90,6 +90,34 @@
     .grid { grid-template-columns: repeat(2, 1fr); }
   }
 
+  [hidden] { display: none !important; }
+
+  .timer {
+    cursor: pointer;
+    border-radius: 18px;
+  }
+
+  .timer:focus-visible {
+    outline: 2px dashed var(--accent);
+    outline-offset: 10px;
+  }
+
+  .single-grid { grid-template-columns: 1fr; }
+
+  .single-grid .card {
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 36px 12px 26px;
+  }
+
+  .flip-hint {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    opacity: 0.85;
+  }
+
   .card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -162,12 +190,20 @@
   <p class="target-local" id="localLine"></p>
   <p class="tagline">🍿 Grab the snacks — this is gonna be epic 🪩</p>
 
-  <div class="grid" role="timer" aria-live="polite">
-    <div class="card"><span class="value" id="days">--</span><span class="label">Days</span></div>
-    <div class="card"><span class="value" id="hours">--</span><span class="label">Hours</span></div>
-    <div class="card"><span class="value" id="minutes">--</span><span class="label">Minutes</span></div>
-    <div class="card"><span class="value" id="seconds">--</span><span class="label">Seconds</span></div>
+  <div class="timer" id="timer" tabindex="0" role="button"
+       aria-label="Countdown — tap to flip between the full countdown and total hours">
+    <div class="grid" id="grid" role="timer" aria-live="polite">
+      <div class="card"><span class="value" id="days">--</span><span class="label">Days</span></div>
+      <div class="card"><span class="value" id="hours">--</span><span class="label">Hours</span></div>
+      <div class="card"><span class="value" id="minutes">--</span><span class="label">Minutes</span></div>
+      <div class="card"><span class="value" id="seconds">--</span><span class="label">Seconds</span></div>
+    </div>
+    <div class="grid single-grid" id="singleGrid" hidden>
+      <div class="card"><span class="value" id="singleValue">--</span><span class="label" id="singleLabel"></span></div>
+    </div>
   </div>
+
+  <p class="flip-hint" id="flipHint">👆 tap the countdown to flip · now showing: everything 🎉</p>
 
   <p class="status" id="status"><span class="pulse"></span>Live — ticking down to the comeback 🎶</p>
 </main>
@@ -186,12 +222,28 @@
       minutes: document.getElementById("minutes"),
       seconds: document.getElementById("seconds"),
       status: document.getElementById("status"),
-      localLine: document.getElementById("localLine")
+      localLine: document.getElementById("localLine"),
+      grid: document.getElementById("grid"),
+      singleGrid: document.getElementById("singleGrid"),
+      singleValue: document.getElementById("singleValue"),
+      singleLabel: document.getElementById("singleLabel"),
+      flipHint: document.getElementById("flipHint")
     };
 
     // Show the equivalent moment in the viewer's own timezone, for convenience.
     el.localLine.textContent =
       "In your time zone: " + new Date(TARGET).toLocaleString();
+
+    // ---- flip modes: tap the countdown to cycle through views ----
+    var MODES = ["all", "totalHours"];
+    var SINGLE_LABELS = {
+      totalHours: "Total Hours ⏰"
+    };
+    var MODE_HINTS = {
+      all: "everything 🎉",
+      totalHours: "total hours ⏰"
+    };
+    var modeIndex = 0;
 
     function pad(n, width) {
       return String(n).padStart(width, "0");
@@ -199,12 +251,22 @@
 
     function render() {
       var diff = TARGET - Date.now();
+      var mode = MODES[modeIndex];
+
+      el.flipHint.textContent = "👆 tap to flip · now showing: " + MODE_HINTS[mode];
+      el.grid.hidden = mode !== "all";
+      el.singleGrid.hidden = mode === "all";
 
       if (diff <= 0) {
-        el.days.textContent = "00";
-        el.hours.textContent = "00";
-        el.minutes.textContent = "00";
-        el.seconds.textContent = "00";
+        if (mode === "all") {
+          el.days.textContent = "00";
+          el.hours.textContent = "00";
+          el.minutes.textContent = "00";
+          el.seconds.textContent = "00";
+        } else {
+          el.singleValue.textContent = "00";
+          el.singleLabel.textContent = SINGLE_LABELS[mode];
+        }
         el.status.textContent = "🎉 Bryn is BACK!!!!! 🎊🥳";
         el.status.classList.add("done");
         return false;
@@ -214,13 +276,33 @@
       var hours = Math.floor((diff % 86400000) / 3600000);
       var minutes = Math.floor((diff % 3600000) / 60000);
       var seconds = Math.floor((diff % 60000) / 1000);
+      var totalHours = Math.floor(diff / 3600000);
 
-      el.days.textContent = pad(days, 2);
-      el.hours.textContent = pad(hours, 2);
-      el.minutes.textContent = pad(minutes, 2);
-      el.seconds.textContent = pad(seconds, 2);
+      if (mode === "all") {
+        el.days.textContent = pad(days, 2);
+        el.hours.textContent = pad(hours, 2);
+        el.minutes.textContent = pad(minutes, 2);
+        el.seconds.textContent = pad(seconds, 2);
+      } else {
+        el.singleValue.textContent = pad(totalHours, 2);
+        el.singleLabel.textContent = SINGLE_LABELS[mode];
+      }
       return true;
     }
+
+    function flip() {
+      modeIndex = (modeIndex + 1) % MODES.length;
+      render();
+    }
+
+    var timerEl = document.getElementById("timer");
+    timerEl.addEventListener("click", flip);
+    timerEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        flip();
+      }
+    });
 
     function tick() {
       var keepGoing = render();
