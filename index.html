@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎉 Bryn is Back!!!!! 🎊</title>
+<title>😼 Bryn is Back!!!!! 🐾 Meow Edition 😼</title>
 <style>
   :root {
     --bg-1: #0f0c29;
     --bg-2: #302b63;
     --bg-3: #24243e;
-    --accent: #7f5af0;
-    --accent-2: #2cb67d;
+    --accent: #ff9f43;
+    --accent-2: #ff6b81;
     --card-bg: rgba(255, 255, 255, 0.06);
-    --card-border: rgba(255, 255, 255, 0.12);
+    --card-border: rgba(255, 159, 67, 0.28);
     --text: #fffffe;
-    --text-dim: #94a1b2;
+    --text-dim: #d8cfc4;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -33,6 +33,7 @@
     justify-content: center;
     min-height: 100vh;
     padding: 24px;
+    overflow-x: hidden;
   }
 
   @keyframes gradientShift {
@@ -41,10 +42,47 @@
     100% { background-position: 0% 50%; }
   }
 
+  /* ---- floating cat-emoji rain (offered to the cat gods) ---- */
+  .floaters {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floater {
+    position: absolute;
+    bottom: -8%;
+    animation: floatUp linear infinite;
+    opacity: 0.65;
+    filter: drop-shadow(0 0 6px rgba(255, 159, 67, 0.35));
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-115vh) rotate(360deg); }
+  }
+
   main {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 900px;
     text-align: center;
+  }
+
+  .cat-header {
+    display: inline-block;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    animation: bounce 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(255, 159, 67, 0.45));
+    margin-bottom: 6px;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-14px) scale(1.12); }
   }
 
   .eyebrow {
@@ -59,6 +97,28 @@
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     font-weight: 700;
     margin-bottom: 8px;
+    transform: rotate(-1.5deg);
+    text-shadow: 3px 3px 0 rgba(255, 159, 67, 0.35);
+  }
+
+  .wobble {
+    display: inline-block;
+    animation: wobble 1.6s ease-in-out infinite;
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-7deg); }
+    50%      { transform: rotate(7deg); }
+  }
+
+  .spin {
+    display: inline-block;
+    animation: spin 3s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
   }
 
   .target {
@@ -101,7 +161,7 @@
     transition: transform 0.2s ease;
   }
 
-  .card:hover { transform: translateY(-4px); }
+  .card:hover { transform: translateY(-4px) rotate(-1deg); }
 
   .value {
     display: block;
@@ -142,7 +202,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent-2);
+    background: var(--accent);
     margin-right: 8px;
     animation: pulse 1.6s ease-in-out infinite;
     vertical-align: middle;
@@ -152,33 +212,97 @@
     0%, 100% { opacity: 1; transform: scale(1); }
     50%      { opacity: 0.4; transform: scale(0.8); }
   }
+
+  .cat-controls {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .meow-btn {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #1a1a2e;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border: none;
+    border-radius: 999px;
+    padding: 14px 34px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 159, 67, 0.4);
+    transition: transform 0.15s ease;
+  }
+
+  .meow-btn:hover { transform: scale(1.08) rotate(-2deg); }
+  .meow-btn:active { transform: scale(0.94); }
+
+  .meow-counter {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  .footer-cats {
+    margin-top: 30px;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    opacity: 0.75;
+  }
+
+  .confetti {
+    position: fixed;
+    top: -8%;
+    z-index: 999;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    to { transform: translateY(115vh) rotate(720deg); }
+  }
 </style>
 </head>
 <body>
-<main>
-  <p class="eyebrow">🎉 The Legend Returns 🎉</p>
-  <h1 id="headline">Bryn is Back!!!!! 🥳🎊🎈</h1>
-  <p class="target" id="targetLine">December 27, 2026 · 10:11 PM PST (UTC−8)</p>
-  <p class="target-local" id="localLine"></p>
-  <p class="tagline">🍿 Grab the snacks — this is gonna be epic 🪩</p>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
 
-  <div class="grid" role="timer" aria-live="polite">
-    <div class="card"><span class="value" id="days">--</span><span class="label">Days</span></div>
-    <div class="card"><span class="value" id="hours">--</span><span class="label">Hours</span></div>
-    <div class="card"><span class="value" id="minutes">--</span><span class="label">Minutes</span></div>
-    <div class="card"><span class="value" id="seconds">--</span><span class="label">Seconds</span></div>
-  </div>
+  <main>
+    <div class="cat-header" aria-hidden="true">😼</div>
+    <p class="eyebrow">🐾 The Purr-Fectly Legendary Comeback 🐾</p>
+    <h1 id="headline">Bryn is Back!!!!! <span class="wobble">😻🐱🎉</span></h1>
+    <p class="target" id="targetLine">December 28, 2026 · 1:00 PM PST (UTC−8) 🐾</p>
+    <p class="target-local" id="localLine"></p>
+    <p class="tagline"><span class="spin">🧶</span> Grab the yarn &amp; the treats — this comeback is gonna be <b>EPIC</b> 😸✨</p>
 
-  <p class="status" id="status"><span class="pulse"></span>Live — ticking down to the comeback 🎶</p>
-</main>
+    <div class="grid" role="timer" aria-live="polite">
+      <div class="card"><span class="value" id="days">--</span><span class="label">Days 🐾</span></div>
+      <div class="card"><span class="value" id="hours">--</span><span class="label">Hours 😸</span></div>
+      <div class="card"><span class="value" id="minutes">--</span><span class="label">Minutes 😺</span></div>
+      <div class="card"><span class="value" id="seconds">--</span><span class="label">Seconds 😻</span></div>
+    </div>
+
+    <p class="status" id="status"><span class="pulse"></span>Live — the Council of Cats is ticking down 🐭😼</p>
+
+    <div class="cat-controls">
+      <button class="meow-btn" id="meowBtn" type="button" title="Press for maximum cat">🐾 MEOW</button>
+      <p class="meow-counter">😻 Meows unleashed so far: <span id="meowCount">0</span></p>
+    </div>
+
+    <p class="footer-cats">🐟🧶😸🐾 purr-fected by the Council of Cats 🐾😽🧶🐟</p>
+  </main>
 
 <script>
   (function () {
     "use strict";
 
-    // December 27, 2026 is always PST (UTC-8) in the America/Los_Angeles zone,
-    // so the fixed -08:00 offset below is exact and needs no timezone lookup.
-    var TARGET = new Date("2026-12-27T22:11:00-08:00").getTime();
+    // December 28, 2026 is always PST (UTC-8) in the America/Los_Angeles zone
+    // (no daylight saving in December), so the fixed -08:00 offset below is
+    // exact and needs no timezone lookup. ("1 PM Pacific" == 13:00 PST.)
+    var TARGET = new Date("2026-12-28T13:00:00-08:00").getTime();
+
+    var CATS = ["😺", "😸", "😹", "😻", "😼", "😽", "🙀", "😿", "😾",
+                "🐱", "🐾", "🧶", "🐟", "✨", "🎉", "💖"];
 
     var el = {
       days: document.getElementById("days"),
@@ -186,16 +310,80 @@
       minutes: document.getElementById("minutes"),
       seconds: document.getElementById("seconds"),
       status: document.getElementById("status"),
-      localLine: document.getElementById("localLine")
+      localLine: document.getElementById("localLine"),
+      meowCount: document.getElementById("meowCount")
     };
 
     // Show the equivalent moment in the viewer's own timezone, for convenience.
     el.localLine.textContent =
-      "In your time zone: " + new Date(TARGET).toLocaleString();
+      "😺 In your time zone: " + new Date(TARGET).toLocaleString();
+
+    // ---- floating cat-emoji rain behind the page ----
+    var floaters = document.getElementById("floaters");
+    for (var i = 0; i < 16; i++) {
+      var f = document.createElement("span");
+      f.className = "floater";
+      f.textContent = CATS[i % CATS.length];
+      f.style.left = (Math.random() * 100) + "vw";
+      f.style.fontSize = (1.2 + Math.random() * 1.8) + "rem";
+      f.style.animationDuration = (7 + Math.random() * 9) + "s";
+      f.style.animationDelay = (-Math.random() * 12) + "s";
+      floaters.appendChild(f);
+    }
+
+    // ---- synthesized meow (Web Audio, no audio files required) ----
+    var audioCtx = null;
+    function meow() {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        var t = audioCtx.currentTime;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(480, t);
+        osc.frequency.linearRampToValueAtTime(920, t + 0.16);
+        osc.frequency.linearRampToValueAtTime(340, t + 0.48);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.22, t + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.52);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.55);
+      } catch (e) { /* audio is a nice-to-have, never a must */ }
+    }
+
+    // ---- cat confetti ----
+    function catRain(count) {
+      for (var i = 0; i < count; i++) {
+        var c = document.createElement("span");
+        c.className = "confetti";
+        c.textContent = CATS[Math.floor(Math.random() * CATS.length)];
+        c.style.left = (Math.random() * 100) + "vw";
+        c.style.fontSize = (1.4 + Math.random() * 1.6) + "rem";
+        c.style.animationDuration = (2 + Math.random() * 3) + "s";
+        c.style.animationDelay = (Math.random() * 0.6) + "s";
+        document.body.appendChild(c);
+        (function (node) {
+          setTimeout(function () { node.remove(); }, 6500);
+        })(c);
+      }
+    }
+
+    var meows = 0;
+
+    document.getElementById("meowBtn").addEventListener("click", function () {
+      meows++;
+      el.meowCount.textContent = meows;
+      meow();
+      catRain(14);
+    });
 
     function pad(n, width) {
       return String(n).padStart(width, "0");
     }
+
+    var finished = false;
 
     function render() {
       var diff = TARGET - Date.now();
@@ -205,8 +393,12 @@
         el.hours.textContent = "00";
         el.minutes.textContent = "00";
         el.seconds.textContent = "00";
-        el.status.textContent = "🎉 Bryn is BACK!!!!! 🎊🥳";
+        el.status.textContent = "😻 BRYN IS BACK!!!!! 😻🐾🎉 THE CAT-ACLYSM IS COMPLETE 🎊";
         el.status.classList.add("done");
+        if (!finished) {
+          finished = true;
+          catRain(90);
+        }
         return false;
       }
 
@@ -223,6 +415,10 @@
     }
 
     function tick() {
+      // A meow for every second. The Council demands it.
+      meows++;
+      el.meowCount.textContent = meows;
+
       var keepGoing = render();
       if (keepGoing) {
         // Align to the next wall-clock second boundary to avoid drift.
