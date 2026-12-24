@@ -6,15 +6,15 @@
 <title>🎉 Bryn is Back!!!!! 🎊</title>
 <style>
   :root {
-    --bg-1: #0f0c29;
-    --bg-2: #302b63;
-    --bg-3: #24243e;
-    --accent: #7f5af0;
-    --accent-2: #2cb67d;
-    --card-bg: rgba(255, 255, 255, 0.06);
-    --card-border: rgba(255, 255, 255, 0.12);
-    --text: #fffffe;
-    --text-dim: #94a1b2;
+    --bg-1: #1c0509;
+    --bg-2: #0d2818;
+    --bg-3: #191238;
+    --accent: #e63946;
+    --accent-2: #f6c453;
+    --card-bg: rgba(255, 248, 240, 0.06);
+    --card-border: rgba(246, 196, 83, 0.3);
+    --text: #fff8f0;
+    --text-dim: #d8c8b8;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -25,7 +25,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
     color: var(--text);
-    background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), #1a1a2e);
+    background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), #2a0d12);
     background-size: 400% 400%;
     animation: gradientShift 18s ease infinite;
     display: flex;
@@ -41,7 +41,46 @@
     100% { background-position: 0% 50%; }
   }
 
+  /* ---- gentle snowfall (two parallax layers) ---- */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::before {
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.2px, transparent 2.2px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.6px, transparent 2.8px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.4) 2px, transparent 3.4px);
+    background-size: 200px 200px;
+    animation: snowFar 22s linear infinite;
+  }
+
+  body::after {
+    background-image:
+      radial-gradient(circle, rgba(255, 248, 240, 0.75) 1.8px, transparent 3px),
+      radial-gradient(circle, rgba(255, 248, 240, 0.45) 2.4px, transparent 3.8px);
+    background-size: 320px 320px;
+    animation: snowNear 14s linear infinite;
+  }
+
+  @keyframes snowFar {
+    from { background-position: 0 0, 60px 110px, 130px 40px; }
+    to   { background-position: 0 1200px, 60px 1310px, 130px 1240px; }
+  }
+
+  @keyframes snowNear {
+    from { background-position: 30px 20px, 180px 200px; }
+    to   { background-position: 30px 1300px, 180px 1480px; }
+  }
+
   main {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 900px;
     text-align: center;
@@ -59,6 +98,7 @@
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     font-weight: 700;
     margin-bottom: 8px;
+    text-shadow: 0 0 26px rgba(230, 57, 70, 0.35);
   }
 
   .target {
