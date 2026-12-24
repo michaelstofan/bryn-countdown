@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎉 Bryn is Back!!!!! 🎊</title>
+<title>🎄🎅 Bryn is Back!!!!! 🎁🎊❄️</title>
 <style>
   :root {
     --bg-1: #1c0509;
@@ -120,6 +120,19 @@
     opacity: 0.92;
   }
 
+  .garland {
+    margin: 0 0 28px;
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    letter-spacing: 0.22em;
+    filter: drop-shadow(0 0 10px rgba(246, 196, 83, 0.35));
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.72; }
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -224,28 +237,29 @@
 </head>
 <body>
 <main>
-  <p class="eyebrow">🎉 The Legend Returns 🎉</p>
-  <h1 id="headline">Bryn is Back!!!!! 🥳🎊🎈</h1>
-  <p class="target" id="targetLine">December 27, 2026 · 10:11 PM PST (UTC−8)</p>
+  <p class="eyebrow">🎅🎄 The Legend Returns 🎄🎅</p>
+  <h1 id="headline">Bryn is Back!!!!! 🎄🎅🎁🦌⛄❄️🔔</h1>
+  <p class="target" id="targetLine">December 27, 2026 · 10:11 PM PST (UTC−8) 🎄</p>
   <p class="target-local" id="localLine"></p>
-  <p class="tagline">🍿 Grab the snacks — this is gonna be epic 🪩</p>
+  <p class="tagline">🍿☕🍪 Grab the cocoa &amp; candy canes — this is gonna be EPIC 🎄🎁🎅🔔</p>
+  <p class="garland" aria-hidden="true">🎄⭐🎁🔔❄️⛄🦌🎅🛷✨🍪☕🎶</p>
 
   <div class="timer" id="timer" tabindex="0" role="button"
        aria-label="Countdown — tap to flip between the full countdown and total hours">
     <div class="grid" id="grid" role="timer" aria-live="polite">
-      <div class="card"><span class="value" id="days">--</span><span class="label">Days</span></div>
-      <div class="card"><span class="value" id="hours">--</span><span class="label">Hours</span></div>
-      <div class="card"><span class="value" id="minutes">--</span><span class="label">Minutes</span></div>
-      <div class="card"><span class="value" id="seconds">--</span><span class="label">Seconds</span></div>
+      <div class="card"><span class="value" id="days">--</span><span class="label">Days 🎄</span></div>
+      <div class="card"><span class="value" id="hours">--</span><span class="label">Hours 🎁</span></div>
+      <div class="card"><span class="value" id="minutes">--</span><span class="label">Minutes ⛄</span></div>
+      <div class="card"><span class="value" id="seconds">--</span><span class="label">Seconds ❄️</span></div>
     </div>
     <div class="grid single-grid" id="singleGrid" hidden>
       <div class="card"><span class="value" id="singleValue">--</span><span class="label" id="singleLabel"></span></div>
     </div>
   </div>
 
-  <p class="flip-hint" id="flipHint">👆 tap the countdown to flip · now showing: everything 🎉</p>
+  <p class="flip-hint" id="flipHint">👆 tap the countdown to flip · now showing: everything 🎄🎁</p>
 
-  <p class="status" id="status"><span class="pulse"></span>Live — ticking down to the comeback 🎶</p>
+  <p class="status" id="status"><span class="pulse"></span>Live — ticking down to the comeback 🎄🔔⛄❄️</p>
 </main>
 
 <script>
@@ -277,11 +291,11 @@
     // ---- flip modes: tap the countdown to cycle through views ----
     var MODES = ["all", "totalHours"];
     var SINGLE_LABELS = {
-      totalHours: "Total Hours ⏰"
+      totalHours: "Total Hours 🔔"
     };
     var MODE_HINTS = {
-      all: "everything 🎉",
-      totalHours: "total hours ⏰"
+      all: "everything 🎄🎁",
+      totalHours: "total hours 🔔"
     };
     var modeIndex = 0;
 
@@ -307,7 +321,7 @@
           el.singleValue.textContent = "00";
           el.singleLabel.textContent = SINGLE_LABELS[mode];
         }
-        el.status.textContent = "🎉 Bryn is BACK!!!!! 🎊🥳";
+        el.status.textContent = "🎄🎅 Bryn is BACK!!!!! 🎁🎊🦌⛄❄️🔔";
         el.status.classList.add("done");
         return false;
       }
